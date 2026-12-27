@@ -1,0 +1,23 @@
+name: Finale Fassung
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/talib-upload.yml']
+permissions:
+  contents: write
+jobs:
+  u:
+    runs-on: ubuntu-latest
+    env:
+      D: ${{ github.event.repository.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git fetch --depth 1 https://github.com/ySAKURAe/SAKURA-Web d4f09b07a28880d1074a76d58c627be05ea4d233
+          git checkout FETCH_HEAD -- "$D"
+          mv -f "$D"/* .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Finale Fassung"
+          git push
