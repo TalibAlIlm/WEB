@@ -288,7 +288,7 @@ let rs=0;addEventListener("resize",()=>{const n=cur;clearTimeout(rs);rs=setTimeo
 let fell=false;const img=deck.querySelector(".emblem img"),fall=()=>{fell=true;const u=EMBLEMS[+LIGHT];if(img.src!==u)img.src=u;};img.onerror=fall;if(img.complete&&!img.naturalWidth)fall();setTimeout(()=>{if(!img.complete||!img.naturalWidth)fall();},5000);
 function gild(){const l=$("logo");if(calm.matches){l.classList.remove("wait");return;}l.classList.remove("run");void l.offsetWidth;l.classList.add("run");clearTimeout(l.t);l.t=setTimeout(()=>l.classList.remove("wait","run"),2600);}
 if(LIGHT)paintTheme(true);words();deck.scrollLeft=0;grow();$("logo").classList.add("wait");setTimeout(gild,250);document.fonts.ready.then(grow);
-if(location.protocol==="https:"&&"serviceWorker" in navigator)try{if(self===top)navigator.serviceWorker.register("sw.js").catch(()=>{});}catch(e){}
+if(location.protocol==="https:"&&"serviceWorker" in navigator)try{if(self===top)navigator.serviceWorker.register("sw.js").catch(()=>{});}catch(e){}/* Begleit-Apps fuer den Offline-Betrieb mitladen, sobald diese Seite als App installiert ist (ausser bei "nur der Wegweiser") */(()=>{try{if(!("serviceWorker"in navigator)||self!==top||location.protocol==="file:")return;let done=0;const go=()=>{if(done++)return;for(const a of["APP_DE","APP","FAWAAID","MIQAAT","LAYL","QUWWA"])navigator.serviceWorker.register("../"+a+"/sw.js",{scope:"../"+a+"/"}).then(r=>r.update()).catch(()=>{done=0})},auto=()=>{let w="";try{w=localStorage.getItem("talib_install")||""}catch(e){}if(w!=="one")go()};window.loadCompanions=go;addEventListener("appinstalled",auto);if(matchMedia("(display-mode: standalone)").matches||navigator.standalone)setTimeout(auto,4000)}catch(e){}})();
 </script>
 </body>
 </html>
